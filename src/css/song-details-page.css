@@ -1,0 +1,137 @@
+.flexbox-container {
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    width: 90%;
+    min-width: 550px;
+    row-gap: 10px;
+    color:aliceblue;
+  }
+
+.flexbox-container > input {
+    padding: 14px;
+    font-size: 1rem;
+    border: 1px solid rgb(85, 83, 83);
+    border-radius: 5px;
+}
+
+.flexbox-container > p, h2, h3, h4{
+    font-weight: bold;
+    margin: 0;
+    color: white;
+}
+
+.edit-song-details {
+    width: 25%;
+    min-width: 250px;
+    align-items: center;
+}
+
+.edit-song-details > * {
+    color: black;
+    font-size: 1.2rem;
+    font-weight: bold;
+}
+
+.edit-song-details > button {
+    width:100%;
+    border-radius: 25px;
+    background-color: white;
+}
+
+.edit-song-details > button:hover {
+    width:100%;
+    border-radius: 25px;
+    font-size: 1.205rem;
+    background-color:rgb(223, 223, 223)
+}
+
+.detail-text > h2 {
+    font-size: 3.5rem;
+}
+
+#admin-page {
+    margin-top: 1.5%;
+}
+
+#admin-form {
+    display: none;
+}
+
+.detail-header {
+    display:grid;
+    grid-auto-flow: row;
+    grid-template-columns: auto 80%;
+    grid-gap: 20px;
+    padding: 10px;
+}
+
+#dashboard {
+    display: none;
+}
+
+.detail-text {
+    display:grid;
+    grid-auto-flow: column;
+    grid-template-columns: auto auto auto;
+    grid-template-rows: auto auto auto;
+}
+.detail-text > *{
+    margin-top: calc(1vh + 10px);
+    margin-bottom: calc(1vh + 10px);
+}
+
+.detail-header > img {
+    margin: 5px;
+    width: 30%;
+    height: 30%;
+    min-width: 200px;
+    min-height: 200px;
+    object-fit: cover;
+    border-radius: 10%;
+}
+
+#error-msg{
+    display: none;
+    padding: 0px;
+    font-size: 3rem;
+}
+
+
+#update-status-text {
+    font-weight: 700;
+    color: black;
+    margin: 10px;
+}
+
+.song-update-success {
+    margin-top: 2%;
+    text-align: center;
+    background: #EEEEEE no-repeat scroll 0 0;
+    border: 2px solid #232323;
+    border-radius: 25px;
+    width: 50%;
+    display: none;
+}
+
+#updateSongForm > .flexbox-container > .flexbox-container {
+    align-items: center;
+}
+
+#edit-song-buttons > input[type=submit]{
+    width: 30%;
+    min-width: 180px;
+    border-radius: 25px;
+}
+
+#edit-song-buttons > input[type=button]{
+    width: 25%;
+    min-width: 140px;
+    border-radius: 25px;
+    background-color: rgb(200, 40, 40);
+}
+
+#edit-song-buttons > input[type=button]:hover{
+    background-color: rgb(190, 40, 40);
+}
+

@@ -1,0 +1,42 @@
+.search-bar {
+    font-size: 0.800rem;
+    min-height: 40px;
+    width: 450px;
+    padding: 6px 6px 6px 15px;
+    border-radius: 500px;
+    border: 0;
+    outline: none;
+}
+
+.pagination {
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    align-items: center;
+}
+
+.page-button{
+    font-size: 0.800rem;
+    height: 40px;
+    width: 40px;
+    border: 0;
+    outline: none;
+    background-color: transparent;
+    transition: 0.4;
+    color: rgb(137, 137, 137);
+}
+
+.page-button:hover
+{
+    color: white;
+}
+
+.select-button select{
+    font-size: 0.800rem;
+    height: 40px;
+    width: 100px;
+    border: 0;
+    outline: none;
+    background-color: transparent;
+    color: rgb(137, 137, 137);
+}

@@ -1,0 +1,37 @@
+.page{
+  display: grid;
+  height: 100vh;
+  grid-template-columns: 180px 1fr;
+  grid-template-rows: 65px 1fr;
+  grid-template-areas: 
+  "navbar header"
+  "navbar dashboard";
+  background-color: #000000;
+  color: white;
+}
+
+.dashboard img{
+    width: 40px;
+    height: 40px;
+    margin: auto;
+  }
+  
+
+.dashboard > *{
+  margin-bottom: 10px;
+}
+
+.dashboard {
+  display: flex;
+  flex-direction: column;
+  overflow-y: scroll;
+  overflow-x: hidden;
+  padding-top: 10px;
+  padding-left: 10px;
+  background-color: #121212;
+}
+
+.dashboard h1{
+  margin-right: 20px;
+  text-align: right;
+}

@@ -1,0 +1,38 @@
+.flexbox-container {
+    width: 80vw;
+    min-width: 450px;
+    max-width: 900px;
+}
+
+.song-container{
+    flex-wrap: wrap;
+    flex-direction: row;
+    justify-content: center;
+}
+
+.song-container * {
+    margin: 10px;
+}
+
+.singular-song-container{
+    display: flex;
+    width: 180px;
+    flex-direction: column;
+    justify-content: space-between;
+    align-items: center;
+    border: 1px solid black;
+    border-radius: 3px;
+    padding: 10px;
+}
+
+.singular-song-container * {
+    margin: 0px;
+}
+
+.singular-song-container img {
+    margin: 5px;
+    width: 160px;
+    height: 160px;
+    object-fit: cover;
+    border-radius: 10%;
+}
