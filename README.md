@@ -1,92 +1,134 @@
-# Kringetify
+<h1 align="center">
+Tugas Besar 1 IF3110
+  <br>
+</h1>
 
+<h4 align="center">Milestone 1 - Monolithic PHP & Vanilla Web Application</h4>
 
-
-## Getting started
-
-To make it easy for you to get started with GitLab, here's a list of recommended next steps.
-
-Already a pro? Just edit this README.md and make it your own. Want to make it easy? [Use the template at the bottom](#editing-this-readme)!
-
-## Add your files
-
-- [ ] [Create](https://docs.gitlab.com/ee/user/project/repository/web_editor.html#create-a-file) or [upload](https://docs.gitlab.com/ee/user/project/repository/web_editor.html#upload-a-file) files
-- [ ] [Add files using the command line](https://docs.gitlab.com/ee/gitlab-basics/add-file.html#add-a-file-using-the-command-line) or push an existing Git repository with the following command:
-
-```
-cd existing_repo
-git remote add origin https://gitlab.informatika.org/if3110-2022-k03-02-31/kringetify.git
-git branch -M main
-git push -uf origin main
-```
-
-## Integrate with your tools
-
-- [ ] [Set up project integrations](https://gitlab.informatika.org/if3110-2022-k03-02-31/kringetify/-/settings/integrations)
-
-## Collaborate with your team
-
-- [ ] [Invite team members and collaborators](https://docs.gitlab.com/ee/user/project/members/)
-- [ ] [Create a new merge request](https://docs.gitlab.com/ee/user/project/merge_requests/creating_merge_requests.html)
-- [ ] [Automatically close issues from merge requests](https://docs.gitlab.com/ee/user/project/issues/managing_issues.html#closing-issues-automatically)
-- [ ] [Enable merge request approvals](https://docs.gitlab.com/ee/user/project/merge_requests/approvals/)
-- [ ] [Automatically merge when pipeline succeeds](https://docs.gitlab.com/ee/user/project/merge_requests/merge_when_pipeline_succeeds.html)
-
-## Test and Deploy
-
-Use the built-in continuous integration in GitLab.
-
-- [ ] [Get started with GitLab CI/CD](https://docs.gitlab.com/ee/ci/quick_start/index.html)
-- [ ] [Analyze your code for known vulnerabilities with Static Application Security Testing(SAST)](https://docs.gitlab.com/ee/user/application_security/sast/)
-- [ ] [Deploy to Kubernetes, Amazon EC2, or Amazon ECS using Auto Deploy](https://docs.gitlab.com/ee/topics/autodevops/requirements.html)
-- [ ] [Use pull-based deployments for improved Kubernetes management](https://docs.gitlab.com/ee/user/clusters/agent/)
-- [ ] [Set up protected environments](https://docs.gitlab.com/ee/ci/environments/protected_environments.html)
-
-***
-
-# Editing this README
-
-When you're ready to make this README your own, just edit this file and use the handy template below (or feel free to structure it however you want - this is just a starting point!). Thank you to [makeareadme.com](https://www.makeareadme.com/) for this template.
-
-## Suggestions for a good README
-Every project is different, so consider which of these sections apply to yours. The sections used in the template are suggestions for most open source projects. Also keep in mind that while a README can be too long and detailed, too long is better than too short. If you think your README is too long, consider utilizing another form of documentation rather than cutting out information.
-
-## Name
-Choose a self-explaining name for your project.
+<p align="center">
+  <a href="#description">Description</a> •
+  <a href="#credits">Credits</a> •
+  <a href="#footnote">Footnote</a> 
+</p>
 
 ## Description
-Let people know what your project can do specifically. Provide context and add a link to any reference visitors might be unfamiliar with. A list of Features or a Background subsection can also be added here. If there are alternatives to your project, this is a good place to list differentiating factors.
+"Binotify", aplikasi musik berbasis web dengan tech stack DBMS (PostgreSQL/MariaDB/MySQL) dan PHP murni beserta HTML, CSS, dan Javascript vanilla.
 
-## Badges
-On some READMEs, you may see small images that convey metadata, such as whether or not all the tests are passing for the project. You can use Shields to add some to your README. Many services also have instructions for adding a badge.
+## Requirements
+- Ffmpeg (atleast 4.0.x)
+- PHP (atleast 8.x)
+- Mysql (Atleast 8.0.x)
+- Linux machine (or atleast WSL)
 
-## Visuals
-Depending on what you are making, it can be a good idea to include screenshots or even a video (you'll frequently see GIFs rather than actual videos). Tools like ttygif can help, but check out Asciinema for a more sophisticated method.
+## Installations
 
-## Installation
-Within a particular ecosystem, there may be a common way of installing things, such as using Yarn, NuGet, or Homebrew. However, consider the possibility that whoever is reading your README is a novice and would like more guidance. Listing specific steps helps remove ambiguity and gets people to using your project as quickly as possible. If it only runs in a specific context like a particular programming language version or operating system or has dependencies that have to be installed manually, also add a Requirements subsection.
+### Installing requirements
+```bash
+sudo apt install ca-certificates apt-transport-https software-properties-common
+sudo add-apt-repository ppa:ondrej/php
+sudo apt update
+sudo apt install php8.1 mysql-server ffmpeg -y
+sudo systemctl start mysql
+```
+atau bila menggunakan WSL, 
+```bash 
+sudo service mysql start
+```
+Kemudian kita bisa pull repository ini ke suatu folder
 
-## Usage
-Use examples liberally, and show the expected output if you can. It's helpful to have inline the smallest example of usage that you can demonstrate, while providing links to more sophisticated examples if they are too long to reasonably include in the README.
+### Setup DB
+Pastikan mysql sudah terinstall, lalu masuk ke dalam mysql
+```bash
+sudo mysql
+```
+lakukan setup database
+``` sql
+create  database kringetify;
 
-## Support
-Tell people where they can go to for help. It can be any combination of an issue tracker, a chat room, an email address, etc.
+connect kringetify;
 
-## Roadmap
-If you have ideas for releases in the future, it is a good idea to list them in the README.
+CREATE  TABLE user (
+user_id  int  PRIMARY  KEY  NOT  NULL AUTO_INCREMENT,
+email varchar(255) NOT  NULL,
+password  varchar(255) NOT  NULL,
+username varchar(255) NOT  NULL,
+isAdmin bool NOT  NULL
+);
+CREATE  TABLE album (
+album_id int  PRIMARY  KEY  NOT  NULL AUTO_INCREMENT,
+Judul varchar(64) NOT  NULL,
+Penyanyi varchar(128),
+Total_duration int  NOT  NULL,
+Image_path varchar(255),
+Tanggal_terbit date  NOT  NULL,
+Genre varchar(64)
+);
+CREATE  TABLE song (
+song_id int  PRIMARY  KEY  NOT  NULL AUTO_INCREMENT,
+Judul varchar(64) NOT  NULL,
+Penyanyi varchar(128),
+Tanggal_terbit date  NOT  NULL,
+Genre varchar(64),
+Duration int  NOT  NULL,
+Audio_path varchar(255) NOT  NULL,
+Image_path varchar(255),
+album_id int,
+FOREIGN KEY (album_id) REFERENCES album (album_id)
+);
+```
+Kemudian buat akun baru dan isi kredensial user tersebut di /src/database/database.php 
+Lebih lengkapnya di [readme db](./src/database/readme.md)
 
-## Contributing
-State if you are open to contributions and what your requirements are for accepting them.
+## Serving Webserver
+Bila terminal di directory readme ini, maka jalankan `cd src`:
+```bash
+user@mchn:/WBD/wengdev-kringe$ cd src
+user@mchn:/WBD/wengdev-kringe/src$
+```
+Kemudian, serve index.php pada suatu port di localhost (kami menggunakan port 3000) menggunakan `php -S localhost:{port}`:
+```bash
+user@mchn:/WBD/wengdev-kringe/src$ php -S localhost:3000
+[Fri Oct 28 13:37:22 2022] PHP 8.1.10 Development Server (http://localhost:3000) started
+```
 
-For people who want to make changes to your project, it's helpful to have some documentation on how to get started. Perhaps there is a script that they should run or some environment variables that they need to set. Make these steps explicit. These instructions could also be useful to your future self.
+## Screenshots
+- Halaman Home
+    ![image](https://media.discordapp.net/attachments/973185624070848542/1035459789653823488/unknown.png?width=1370&height=663)
+- Halaman Search
+     ![image](https://media.discordapp.net/attachments/973185624070848542/1035459914795061259/unknown.png?width=1414&height=662)
+- Halaman Detail Album
+     ![image](https://media.discordapp.net/attachments/973185624070848542/1035460714594312242/unknown.png?width=1405&height=662)
+- Halaman List ALbum
+     ![image](https://media.discordapp.net/attachments/973185624070848542/1035461122100310037/unknown.png?width=1421&height=662)
+- Halaman Tambah Album
+    ![image](https://media.discordapp.net/attachments/973185624070848542/1035461285980143646/unknown.png?width=1424&height=662)
+- Halaman Upload Lagu
+    ![image](https://media.discordapp.net/attachments/973185624070848542/1035461403592634378/unknown.png?width=1430&height=662)
+    
+## Credits
+<table>
+    <tr>
+      <td><b>Nama</b></td>
+      <td><b>NIM</b></td>
+      <td><b>Bagian Pekerjaan</b></td>
+    <tr>
+      <td><b>Farrel Farandieka Fibriyanto</b></td>
+      <td><b>13520054</b></td>
+      <td><b>API (Search song, get song details, get song stats, upload song, delete song, update song), page song upload, page song details, Fixing other pages</b></td>
+    </tr>
+        <tr>
+      <td><b>Jeremy Rionaldo Pasaribu</b></td>
+      <td><b>13520082</b></td>
+      <td><b>Login (FE/BE), Register(FE/BE), Search Song(FE), Home(FE/BE), Fixing UI/CSS</b></td>
+    </tr>
+        <tr>
+      <td><b>Timothy Stanley Setiawan</b></td>
+      <td><b>13520028</b></td>
+      <td><b>Album (FE/BE), List Album (FE/BE), Fixing UI/CSS</b></td>
+    </tr>
+</table>
 
-You can also document commands to lint the code or run tests. These steps help to ensure high code quality and reduce the likelihood that the changes inadvertently break something. Having instructions for running tests is especially helpful if it requires external setup, such as starting a Selenium server for testing in a browser.
+## Footnote
 
-## Authors and acknowledgment
-Show your appreciation to those who have contributed to the project.
 
-## License
-For open source projects, say how it is licensed.
 
-## Project status
-If you have run out of energy or time for your project, put a note at the top of the README saying that development has slowed down or stopped completely. Someone may choose to fork your project or volunteer to step in as a maintainer or owner, allowing your project to keep going. You can also make an explicit request for maintainers.

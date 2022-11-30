@@ -29,7 +29,7 @@ try {
     }
   }
 
-  $conn = mysqli_connect("localhost", "kringetify-be", "password", "kringetify");
+  $conn = mysqli_connect(getenv('DB_SERVER'), getenv('DB_USERNAME'), getenv('DB_PASSWORD'), getenv('DB_DATABASE'));
   if (!$conn) {
     die("Connection failed: " . mysqli_connect_error());
   }

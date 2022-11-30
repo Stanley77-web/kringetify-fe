@@ -1,0 +1,11 @@
+
+src/database/images/
+
+src/database/songs/
+
+src/song/script/test.php
+
+xampp/
+
+.vscode
+.env
