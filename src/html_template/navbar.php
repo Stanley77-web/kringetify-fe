@@ -47,6 +47,7 @@ function echo_navbar()
                 <li><a href="../">Home</a></li>
                 <li><a href="../search">Search</a></li>
                 <li><a href="../albums">Albums</a></li>
+                <li><a href="../premium">Premium</a></li>
                 <li><a href="../logout">Logout</a></li>
             </ul>
             </div>

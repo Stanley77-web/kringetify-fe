@@ -8,7 +8,7 @@
         empty($_POST['subscriber-id']) ||
         empty($_POST['status'])) {
         $update_status = FALSE;
-        $message = "expected input in creator-id, subscriber-id, status";
+        $message = "Failed. expected input in creator-id, subscriber-id, status";
     }
     
     $creator_id = $_POST['creator-id'];
@@ -16,7 +16,7 @@
 
     if ($status === 'PENDING') {
         $update_status = FALSE;
-        $message = "status cannot be PENDING";
+        $message = "Failed. status cannot be pending";
     }
 
     $stmt = $conn->prepare("SELECT * FROM subscription WHERE creator_id = ? AND subscriber_id = ?");
@@ -32,7 +32,7 @@
 
     if ($update_status && $status !== 'PENDING') {
         $update_status = FALSE;
-        $message = "subscription is already " . strtolower($status);
+        $message = "Failed. subscription is already " . strtolower($status);
     }
 
     $status = $_POST['status'];
