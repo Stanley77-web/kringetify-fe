@@ -64,6 +64,8 @@ else if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         require __DIR__ . '/premium-bino/script/update-subs.php';
     } else if ($parsed_url['path'] === '/api/req-subs') {
         require __DIR__ . '/premium-bino/script/make-subs.php';
+    } else if ($parsed_url['path'] === '/api/req-local-subs') {
+        require __DIR__ . '/premium-bino/script/make-local-subs.php';
     }
 }
 //      --> DELETE REQUESTS

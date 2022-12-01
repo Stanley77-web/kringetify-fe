@@ -135,8 +135,29 @@ if (isset($_SESSION["logged_in"]) && $_SESSION["logged_in"] === true) {
   function confirmSubscription(artist_id){
     var value = confirm("You are not subscribed yet. Do you want to subscribe to this artist?");
     if (value) {
-      // TODO: Subscribe to artist
-      console.log("subscribed to " + artist_id);
+      console.log("subscribing to " + artist_id);
+      var xhr = new XMLHttpRequest();
+      var form_data = new FormData();
+      form_data.append("creator_id", artist_id);
+      form_data.append("subscriber_id", user_id);
+      xhr.open("POST", "http://localhost:3000/api/req-local-subs", true);
+      xhr.onreadystatechange = function() {
+        if (xhr.status == 200 && xhr.readyState == 4) {
+          var xhr2 = new XMLHttpRequest();
+          var form_data2 = new FormData();
+          form_data2.append("creator-id", artist_id);
+          form_data2.append("subscriber-id", user_id);
+          xhr2.open("POST", "http://localhost:3000/api/req-subs'" , true);
+          xhr2.onreadystatechange = function() {
+            if (xhr2.status == 200 && xhr2.readyState == 4) {
+              console.log("SOAP request received");
+            }
+          }
+          xhr2.send(form_data2);
+          handleOnLoad();
+        }
+      }
+      xhr.send(form_data);
     }
   }
 

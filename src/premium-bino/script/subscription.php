@@ -12,7 +12,6 @@
     $user_id = $_GET['user_id'];
 
     try {
-        // try deleting audio and image files
         $query = "SELECT creator_id, status FROM subscription WHERE subscriber_id = ?";
         $stmt = $conn->prepare($query);
         $stmt->bind_param('i', $user_id);
