@@ -15,6 +15,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'GET') {
         require __DIR__ . '/songs/manage-songs-page.php';
     } else if ($parsed_url['path'] === '/song' || substr($parsed_url['path'], 0, 6) === '/song/') {
         require __DIR__ . '/songs/song-details-page.php';
+    } else if ($parsed_url['path'] === '/premium') {
+        require __DIR__ . '/premium-bino/main-page.php';
+    } else if (substr($parsed_url['path'], 0, 16) === '/premium/singer' || substr($parsed_url['path'], 0, 16) === '/premium/singer/') {
+        require __DIR__ . '/premium-bino/singer-page.php';
     } else if ($parsed_url['path'] === '/api/song-detail') {
         require __DIR__ . '/songs/script/get_song_detail.php';
     } else if ($parsed_url['path'] === '/api/song-stats') {
@@ -39,7 +43,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'GET') {
         require __DIR__ . '/album/album-list-page.php';
     } else if ($parsed_url['path'] === '/api/albums') {
         require __DIR__ . '/album/api/album-list.php';
-    }
+    } 
 }
 
 //      -> POST REQUESTS
