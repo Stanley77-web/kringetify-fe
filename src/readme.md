@@ -26,6 +26,8 @@ Currently opens detail album page with id 'your_album_id'
 Sudah bang
 - localhost:3000/song?id={song_id}
 Opens the song page with id 'song_id'
+- localhost:3000/api/update-subs (POST) update status subs: pass subscriber-id, creator-id, status 
+- localhost:3000/api/req-subs (POST) insert subs: pass subscriber-id, creator-id
 
 ## .ENV file
 nothing as of yet
