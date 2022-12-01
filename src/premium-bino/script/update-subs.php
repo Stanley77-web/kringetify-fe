@@ -13,7 +13,6 @@
     
     $creator_id = $_POST['creator-id'];
     $subscriber_id = $_POST['subscriber-id'];
-    $status = $_POST['status'];
 
     if ($status === 'PENDING') {
         $update_status = FALSE;
@@ -35,6 +34,8 @@
         $update_status = FALSE;
         $message = "subscription is already " . strtolower($status);
     }
+
+    $status = $_POST['status'];
 
     if ($update_status) {
         $stmt = $conn->prepare("UPDATE subscription SET status = ? WHERE creator_id = ? AND subscriber_id = ?");
