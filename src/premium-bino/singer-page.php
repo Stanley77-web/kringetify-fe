@@ -1,4 +1,5 @@
 <?php
+$artist_id = $_GET['id'];
 session_start();
 
 if (isset($_SESSION["logged_in"]) && $_SESSION["logged_in"] === true) {
@@ -6,13 +7,6 @@ if (isset($_SESSION["logged_in"]) && $_SESSION["logged_in"] === true) {
 } else {
   $logged_in = false;
 }
-
-if (isset($_SESSION['hasAdminPrivilleges']) && $_SESSION['hasAdminPrivilleges'] === true) {
-  $is_admin = "true";
-} else {
-  $is_admin = "false";
-}
-
 ?>
 
 <!DOCTYPE html>
@@ -30,7 +24,7 @@ if (isset($_SESSION['hasAdminPrivilleges']) && $_SESSION['hasAdminPrivilleges'] 
   <title>Kringetify - Artist</title>
 </head>
 
-<body onload="handleOnLoad();">
+<body onload="handleOnload();">
   <div class=home-page>
     <?php
     include_once ($_SERVER['DOCUMENT_ROOT']) . '/html_template/header.php';
@@ -39,9 +33,9 @@ if (isset($_SESSION['hasAdminPrivilleges']) && $_SESSION['hasAdminPrivilleges'] 
     echo_navbar();
     ?>
     <div class=dashboard>
+        <h2 id="error-msg">You found an easter egg! have a cookie</h2>
         <div class="two-pane-dashboard">
             <div>
-                <h2 id="error-msg">You found an easter egg! have a cookie</h2>
                 <div id="dashboard">
                     <div class="detail-text">
                         <h2 id="artist-username">Artist username</h2>
@@ -63,10 +57,10 @@ if (isset($_SESSION['hasAdminPrivilleges']) && $_SESSION['hasAdminPrivilleges'] 
                             <th id="song-number-col">#</th>
                             <th id="song-title-col">Title</th>
                         </tr>
-                        <?php
+                        <!-- <?php
                         include_once ($_SERVER['DOCUMENT_ROOT']) . '/html_template/premium_songs_list.php';
                         echo_song(1, "Test", "/database/storage/songs/iklan.mp3");
-                        ?>          
+                        ?>           -->
                     </table>
                 </div>
             </div>
@@ -78,14 +72,40 @@ if (isset($_SESSION['hasAdminPrivilleges']) && $_SESSION['hasAdminPrivilleges'] 
 </html>
 
 <script>
-    function handleOnLoad() {
-        document.getElementById("dashboard").style.display = 'block';
-        // document.getElementById("error-msg").style.display = 'none';
+    var artist_id = "<?php print($artist_id); ?>";
+    var logged_in = "<?php print($logged_in); ?>";
+
+    function handleOnload() {
+        if (logged_in == false){
+            window.location.href = "http://localhost:3000/";
+        }
+        if (artist_id === '') {
+            document.getElementById("error-msg").innerHTML = "Artist does not exist";
+            document.getElementById("error-msg").style.display = "block";
+            return;
+        }
+        // TODO: Authenticate user through soap service
+        document.getElementsByClassName("two-pane-dashboard")[0].style.display = 'flex';
+        fillSongs();
     }
     
     function changeSong(title, source){
         let audio_source = ".." + source;
         document.getElementById("song-title").innerHTML = "Currently playing: " + title;
         document.getElementById("audio-player").src = audio_source ;
+    }
+
+    function fillSongs(){
+        var table = document.getElementById("song-list-table");
+        // TODO: get songs from database
+        var row = table.insertRow(1);
+        var index = row.insertCell(0);
+        var title = row.insertCell(1);
+        row.setAttribute("id", "premium-songs");
+        row.setAttribute("onclick", "changeSong('test', '/database/storage/songs/iklan.mp3');");
+        index.innerHTML = "1";
+        index.setAttribute("id", "song-number-col");
+        title.innerHTML = "test";
+        title.setAttribute("id", "song-title-col");
     }
 </script>

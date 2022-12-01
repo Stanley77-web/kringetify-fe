@@ -1,5 +1,4 @@
 <?php
-$song_id = $_GET['id'];
 session_start();
 
 if (isset($_SESSION["logged_in"]) && $_SESSION["logged_in"] === true) {
@@ -97,7 +96,7 @@ if (isset($_SESSION['hasAdminPrivilleges']) && $_SESSION['hasAdminPrivilleges'] 
       parentDiv.className ="title-container list-container";
       row.setAttribute("name", "data-row");
       row.className="row-artist";
-      row.setAttribute("onclick", "window.location.href = '/premium/singer?id=" + result[i].user_id + "'");
+      row.setAttribute("onclick", "window.location.href = '/premium/artist?id=" + result[i].user_id + "'");
       index.innerHTML = i + 1;
       index.setAttribute("name", "title-index");
       index.name="title-index";

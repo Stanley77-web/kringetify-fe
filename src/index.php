@@ -17,7 +17,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'GET') {
         require __DIR__ . '/songs/song-details-page.php';
     } else if ($parsed_url['path'] === '/premium') {
         require __DIR__ . '/premium-bino/main-page.php';
-    } else if (substr($parsed_url['path'], 0, 16) === '/premium/singer' || substr($parsed_url['path'], 0, 16) === '/premium/singer/') {
+    } else if (substr($parsed_url['path'], 0, 16) === '/premium/artist' || substr($parsed_url['path'], 0, 16) === '/premium/artist') {
         require __DIR__ . '/premium-bino/singer-page.php';
     } else if ($parsed_url['path'] === '/api/song-detail') {
         require __DIR__ . '/songs/script/get_song_detail.php';
