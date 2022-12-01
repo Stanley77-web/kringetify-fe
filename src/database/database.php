@@ -29,7 +29,7 @@ try {
     }
   }
 
-  $conn = mysqli_connect(getenv('DB_SERVER'), getenv('DB_USERNAME'), getenv('DB_PASSWORD'), getenv('DB_DATABASE'));
+  $conn = mysqli_connect(getenv('DB_SERVER').":".getenv('DB_PORT'), getenv('DB_USERNAME'), "", getenv('DB_DATABASE'));
   if (!$conn) {
     die("Connection failed: " . mysqli_connect_error());
   }

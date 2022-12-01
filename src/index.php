@@ -60,6 +60,10 @@ else if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         require __DIR__ . '/album/api/delete.php';
     } else if ($parsed_url['path'] === '/api/update-song') {
         require __DIR__ . '/songs/script/update_song.php';
+    } else if ($parsed_url['path'] === '/api/update-subs') {
+        require __DIR__ . '/premium-bino/script/update-subs.php';
+    } else if ($parsed_url['path'] === '/api/req-subs') {
+        require __DIR__ . '/premium-bino/script/make-subs.php';
     }
 }
 //      --> DELETE REQUESTS
