@@ -7,12 +7,6 @@ if (isset($_SESSION["logged_in"]) && $_SESSION["logged_in"] === true) {
   $logged_in = false;
 }
 
-if (isset($_SESSION['hasAdminPrivilleges']) && $_SESSION['hasAdminPrivilleges'] === true) {
-  $is_admin = "true";
-} else {
-  $is_admin = "false";
-}
-
 ?>
 
 <!DOCTYPE html>
@@ -42,11 +36,6 @@ if (isset($_SESSION['hasAdminPrivilleges']) && $_SESSION['hasAdminPrivilleges'] 
       <h2>Premium Artists</h2>
       <h3 id="loading-msg">Loading..</h3>
       <table id="artist-list">
-        <!-- <tr id="title-row">
-          <th name="title-index">#</th>
-          <th>Artist</th>
-          <th>Status</th>
-        </tr> -->
         </div>
       </table>
     </div>
@@ -55,18 +44,26 @@ if (isset($_SESSION['hasAdminPrivilleges']) && $_SESSION['hasAdminPrivilleges'] 
 </html>
 
 <script>
+  var user_id = "<?php print($_SESSION['user_id']); ?>";
+  var subscriptions = null;
+
   function handleOnload() {
     var xhr = new XMLHttpRequest();
-      xhr.open("GET", "http://localhost:8081/api/get-singers", true);
-      xhr.onreadystatechange = function() {
-          if (xhr.status == 200 && xhr.readyState == 4) {
-            handle200Response(JSON.parse(xhr.responseText));
-          }
-          else {
-            console.log("Error: " + xhr.status);
-          }
+    var xhr2 = new XMLHttpRequest();
+    xhr.open("GET", "http://localhost:8081/api/get-singers", true);
+    xhr.onreadystatechange = function() {
+        if (xhr.status == 200 && xhr.readyState == 4) {
+          handle200Response(JSON.parse(xhr.responseText));
+        }
+    }
+    xhr2.open("GET", "http://localhost:3000/api/get-subscriptions?user_id=" + user_id, true);
+    xhr2.onreadystatechange = function(){
+      if (xhr2.status == 200 && xhr2.readyState == 4) {
+        subscriptions = JSON.parse(xhr2.responseText).subscription;
       }
-      xhr.send();
+    }
+    xhr2.send();
+    xhr.send();
   }
 
   function handle200Response(response) {
@@ -96,7 +93,27 @@ if (isset($_SESSION['hasAdminPrivilleges']) && $_SESSION['hasAdminPrivilleges'] 
       parentDiv.className ="title-container list-container";
       row.setAttribute("name", "data-row");
       row.className="row-artist";
-      row.setAttribute("onclick", "window.location.href = '/premium/artist?id=" + result[i].user_id + "'");
+      switch (getSubscription(result[i].user_id)){
+        case "ACCEPTED":
+          row.setAttribute("onclick", "window.location.href = '/premium/artist?id=" + result[i].user_id + "'");
+          status.innerHTML = "Subscribed";
+          break;
+        case "PENDING":
+          row.setAttribute("onclick", "subscriptionPending();");
+          status.innerHTML = "Pending";
+          break;
+        case "UNSUBSCRIBED":
+          row.setAttribute("onclick", "confirmSubscription(" + result[i].user_id  + ");");
+          status.innerHTML = "Unsubscribed";
+          break;
+        case "REJECTED":
+          row.setAttribute("onclick", "subscriptionRejected();");
+          status.innerHTML = "Rejected";
+          break;
+        default:
+          row.setAttribute("onclick", "confirmSubscription(" + result[i].user_id  + ");");
+          status.innerHTML = "Unsubscribed";
+      }
       index.innerHTML = i + 1;
       index.setAttribute("name", "title-index");
       index.name="title-index";
@@ -104,9 +121,32 @@ if (isset($_SESSION['hasAdminPrivilleges']) && $_SESSION['hasAdminPrivilleges'] 
       div.className="title-p artist-name-uname";
       div.innerHTML = result[i].username + "</br><span class='song-artist'>" + result[i].name + "</span>";
       name.appendChild(parentDiv.appendChild(div));
-      status.innerHTML = "Subscribed";
     }
-    document.getElementById("dashboard").style.display = "block";
+  }
+
+  function subscriptionRejected(){
+    alert("Your subscription to this artist has been rejected");
+  }
+
+  function subscriptionPending(){
+    alert("Your subscription to this artist is pending");
+  }
+
+  function confirmSubscription(artist_id){
+    var value = confirm("You are not subscribed yet. Do you want to subscribe to this artist?");
+    if (value) {
+      // TODO: Subscribe to artist
+      console.log("subscribed to " + artist_id);
+    }
+  }
+
+  function getSubscription(creator_id) {
+    for (var i = 0; i < subscriptions.length; i++) {
+      if (subscriptions[i].creator_id == creator_id) {
+        return subscriptions[i].status;
+      }
+    }
+    return "UNSUBSCRIBED";
   }
 
 </script>

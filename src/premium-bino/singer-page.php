@@ -57,10 +57,6 @@ if (isset($_SESSION["logged_in"]) && $_SESSION["logged_in"] === true) {
                             <th id="song-number-col">#</th>
                             <th id="song-title-col">Title</th>
                         </tr>
-                        <!-- <?php
-                        include_once ($_SERVER['DOCUMENT_ROOT']) . '/html_template/premium_songs_list.php';
-                        echo_song(1, "Test", "/database/storage/songs/iklan.mp3");
-                        ?>           -->
                     </table>
                 </div>
             </div>
