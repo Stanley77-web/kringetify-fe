@@ -43,6 +43,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'GET') {
         require __DIR__ . '/album/album-list-page.php';
     } else if ($parsed_url['path'] === '/api/albums') {
         require __DIR__ . '/album/api/album-list.php';
+    } else if ($parsed_url['path'] === '/api/get-subscriptions') {
+        require __DIR__ . '/premium-bino/script/subscription.php';
     } 
 }
 
@@ -62,6 +64,8 @@ else if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         require __DIR__ . '/premium-bino/script/update-subs.php';
     } else if ($parsed_url['path'] === '/api/req-subs') {
         require __DIR__ . '/premium-bino/script/make-subs.php';
+    } else if ($parsed_url['path'] === '/api/req-local-subs') {
+        require __DIR__ . '/premium-bino/script/make-local-subs.php';
     }
 }
 //      --> DELETE REQUESTS

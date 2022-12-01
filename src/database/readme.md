@@ -15,6 +15,13 @@ CREATE TABLE user (
      username varchar(255) NOT NULL,
      isAdmin bool NOT NULL
 );
+CREATE TABLE subscription (
+    creator_id INT NOT NULL,
+    subscriber_id INT NOT NULL,
+    status ENUM("PENDING", "ACCEPTED", "REJECTED") NOT NULL,
+    PRIMARY KEY (creator_id, subscriber_id),
+    FOREIGN KEY (subscriber_id) REFERENCES user(user_id)
+);
 CREATE TABLE album (
      album_id int PRIMARY KEY NOT NULL AUTO_INCREMENT,
      Judul varchar(64) NOT NULL,
@@ -68,7 +75,7 @@ DELIMITER ;
 4. Isi username sama password di database.php sesuai dengan punya kalian. Mis: gw buat akun baru
 ```sql
 CREATE USER 'kringetify-be'@'localhost' IDENTIFIED BY 'password';
-GRANT SELECT, CREATE, UPDATE, INSERT, DELETE ON kringetify.song, kringetify.album, kringetify.user TO 'kringetify-be'@localhost;
+GRANT SELECT, CREATE, UPDATE, INSERT, DELETE ON kringetify.* TO 'kringetify-be'@localhost;
 SHOW GRANTS FOR 'kringetify-be'@localhost;
 ```
 berarti w ngisi username: kringetify-be, password: password di file database.php
