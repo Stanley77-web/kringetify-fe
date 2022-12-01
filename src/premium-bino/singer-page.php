@@ -87,7 +87,5 @@ if (isset($_SESSION['hasAdminPrivilleges']) && $_SESSION['hasAdminPrivilleges'] 
         let audio_source = ".." + source;
         document.getElementById("song-title").innerHTML = "Currently playing: " + title;
         document.getElementById("audio-player").src = audio_source ;
-
-
     }
 </script>
