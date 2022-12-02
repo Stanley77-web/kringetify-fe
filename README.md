@@ -1,18 +1,7 @@
-<h1 align="center">
-Tugas Besar 1 IF3110
-  <br>
-</h1>
-
-<h4 align="center">Milestone 1 - Monolithic PHP & Vanilla Web Application</h4>
-
-<p align="center">
-  <a href="#description">Description</a> •
-  <a href="#credits">Credits</a> •
-  <a href="#footnote">Footnote</a> 
-</p>
+# Kringetify
 
 ## Description
-"Binotify", aplikasi musik berbasis web dengan tech stack DBMS (PostgreSQL/MariaDB/MySQL) dan PHP murni beserta HTML, CSS, dan Javascript vanilla.
+"Kringetify", aplikasi musik berbasis web dengan tech stack DBMS (PostgreSQL/MariaDB/MySQL) dan PHP murni beserta HTML, CSS, dan Javascript vanilla.
 
 ## Requirements
 - Ffmpeg (atleast 4.0.x)

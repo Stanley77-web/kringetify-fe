@@ -70,6 +70,7 @@ if (isset($_SESSION["logged_in"]) && $_SESSION["logged_in"] === true) {
 <script>
     var artist_id = "<?php print($artist_id); ?>";
     var logged_in = "<?php print($logged_in); ?>";
+    var user_id = "<?php print($_SESSION['user_id']); ?>";
 
     function handleOnload() {
         if (logged_in == false){
@@ -81,27 +82,58 @@ if (isset($_SESSION["logged_in"]) && $_SESSION["logged_in"] === true) {
             return;
         }
         // TODO: Authenticate user through soap service
+        var url = new URLSearchParams(window.location.search);
+        var username = url.get('username');
+        var name = url.get('name');
+        
+        document.getElementById("artist-username").innerHTML = username;
+        document.getElementById("artist-name").innerHTML = name;
+
         document.getElementsByClassName("two-pane-dashboard")[0].style.display = 'flex';
-        fillSongs();
+
+        var xhr = new XMLHttpRequest();
+        xhr.open("GET", "http://localhost:8081/api/get-user-songs/" + artist_id + "/" + user_id , true);
+        xhr.onreadystatechange = function() {
+            if (xhr.status == 200 && xhr.readyState == 4) {
+                fillSongs(JSON.parse(xhr.responseText));
+            } else if (xhr.status != 200) {
+                // window.location.href = "http://localhost:3000/premium";
+                var player = document.getElementById("song-player");
+            }
+        }
+        xhr.send();
     }
     
     function changeSong(title, source){
-        let audio_source = ".." + source;
+        console.log("Changing song to: " + source);
+        let audio_source = "http://localhost:8081/" + source;
+        console.log(audio_source);
         document.getElementById("song-title").innerHTML = "Currently playing: " + title;
         document.getElementById("audio-player").src = audio_source ;
     }
 
-    function fillSongs(){
+    function fillSongs(response){
+        var res = response.result;
+
+        if (res.length == 0) {
+            var player = document.getElementById("song-player");
+            player.innerHTML = "No songs found";
+            player.style.display = "block";
+            return;
+        }
+
+        document.getElementById("song-list").style.display = "block";
+        document.getElementById("song-player").style.display = "block";
         var table = document.getElementById("song-list-table");
-        // TODO: get songs from database
-        var row = table.insertRow(1);
-        var index = row.insertCell(0);
-        var title = row.insertCell(1);
-        row.setAttribute("id", "premium-songs");
-        row.setAttribute("onclick", "changeSong('test', '/database/storage/songs/iklan.mp3');");
-        index.innerHTML = "1";
-        index.setAttribute("id", "song-number-col");
-        title.innerHTML = "test";
-        title.setAttribute("id", "song-title-col");
+        
+
+        for (var i = 0; i < res.length; i++) {
+            var row = table.insertRow(i + 1);
+            var song_number = row.insertCell(0);
+            var song_title = row.insertCell(1);
+            song_number.innerHTML = i + 1;
+            song_title.innerHTML = res[i].Judul;
+            song_title.setAttribute("onclick", "changeSong('" + res[i].Judul + "', '" + res[i].Audio_path + "')");
+        }
     }
 </script>

@@ -19,6 +19,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'GET') {
         require __DIR__ . '/premium-bino/main-page.php';
     } else if (substr($parsed_url['path'], 0, 16) === '/premium/artist' || substr($parsed_url['path'], 0, 16) === '/premium/artist') {
         require __DIR__ . '/premium-bino/singer-page.php';
+    } else if ($parsed_url['path'] === '/song-premium') {
+        require __DIR__ . '/premium-bino/song-premium-page.php';
     } else if ($parsed_url['path'] === '/api/song-detail') {
         require __DIR__ . '/songs/script/get_song_detail.php';
     } else if ($parsed_url['path'] === '/api/song-stats') {
@@ -45,7 +47,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'GET') {
         require __DIR__ . '/album/api/album-list.php';
     } else if ($parsed_url['path'] === '/api/get-subscriptions') {
         require __DIR__ . '/premium-bino/script/subscription.php';
-    } 
+    } else if ($parsed_url['path'] === '/api/adj-db') {
+        require __DIR__ . '/premium-bino/script/adjustment-db.php';
+    }
 }
 
 //      -> POST REQUESTS
@@ -64,8 +68,6 @@ else if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         require __DIR__ . '/premium-bino/script/update-subs.php';
     } else if ($parsed_url['path'] === '/api/req-subs') {
         require __DIR__ . '/premium-bino/script/make-subs.php';
-    } else if ($parsed_url['path'] === '/api/req-local-subs') {
-        require __DIR__ . '/premium-bino/script/make-local-subs.php';
     }
 }
 //      --> DELETE REQUESTS

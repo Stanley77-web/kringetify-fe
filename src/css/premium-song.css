@@ -1,0 +1,84 @@
+#error-msg{
+    display: none;
+    padding: 0px;
+    font-size: 3rem;
+}
+
+#dashboard {
+    margin-top: 50px;
+}
+
+#song-player {
+    margin-top: 20px;
+    min-width: 600px;
+    width: 50vw;
+    margin-bottom: 20px;
+}
+
+#audio-player {
+    margin-top: 10px;
+    width: 100%;
+}
+
+#song-list {
+    margin-left: 2vw;
+    margin-top: 200px;
+    text-align: right;
+}
+
+#song-list-table {
+    min-width: 200px;
+    width: 25vw;   
+}
+
+#song-number-col {
+    width: 30px;
+}
+
+#premium-songs:hover {
+    background-color: #1b1b1b;
+}
+
+#premium-songs > #song-number-col {
+    text-align: center;
+}
+
+#premium-songs > #song-title-col {
+    text-align: right;
+}
+
+#title-row > th {
+    text-align: center;
+}
+
+
+.two-pane-dashboard {
+    margin: 0 auto;
+    display: none;
+    flex-direction: row;
+    width: 90%;
+    min-width: 550px;
+    row-gap: 10px;
+}
+
+.detail-text {
+    margin: 0 auto;    
+}
+
+.detail-text > h2 {
+    font-size: 3.5rem;
+}
+
+.detail-text > h3 {
+    font-size: 2rem;
+    color: rgb(196, 196, 196);
+}
+
+#song-player {
+    display: none;
+}
+
+#song-list {
+    display: none;
+    align-items: flex-start;
+}

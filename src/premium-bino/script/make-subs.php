@@ -1,5 +1,6 @@
 <?php
     include_once ($_SERVER['DOCUMENT_ROOT']) . '/database/database.php';
+    $env_path = $_SERVER['DOCUMENT_ROOT'] . '/../.env';
 
     $make_subs = TRUE;
     $message = "";
