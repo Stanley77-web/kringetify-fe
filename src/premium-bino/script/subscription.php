@@ -19,10 +19,9 @@
         $result = $stmt->get_result();
         $subscriptions = $result->fetch_all(MYSQLI_ASSOC);
         if (count($subscriptions) == 0){
-            http_response_code(400);
             echo json_encode([
                 'error' => true,
-                'err_msg' => 'Invalid subscriber_id'
+                'err_msg' => 'No subscriptions found'
             ]);
             exit;
         }

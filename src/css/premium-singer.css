@@ -74,4 +74,10 @@
     color: rgb(196, 196, 196);
 }
 
+#song-player {
+    display: none;
+}
 
+#song-list {
+    display: none;
+}
