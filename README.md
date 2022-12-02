@@ -1,18 +1,7 @@
-<h1 align="center">
-Tugas Besar 1 IF3110
-  <br>
-</h1>
-
-<h4 align="center">Milestone 1 - Monolithic PHP & Vanilla Web Application</h4>
-
-<p align="center">
-  <a href="#description">Description</a> •
-  <a href="#credits">Credits</a> •
-  <a href="#footnote">Footnote</a> 
-</p>
+# Kringetify
 
 ## Description
-"Binotify", aplikasi musik berbasis web dengan tech stack DBMS (PostgreSQL/MariaDB/MySQL) dan PHP murni beserta HTML, CSS, dan Javascript vanilla.
+"Kringetify", aplikasi musik berbasis web dengan tech stack DBMS (PostgreSQL/MariaDB/MySQL) dan PHP murni beserta HTML, CSS, dan Javascript vanilla.
 
 ## Requirements
 - Ffmpeg (atleast 4.0.x)
@@ -92,43 +81,11 @@ user@mchn:/WBD/wengdev-kringe/src$ php -S localhost:3000
 ```
 
 ## Screenshots
-- Halaman Home
-    ![image](https://media.discordapp.net/attachments/973185624070848542/1035459789653823488/unknown.png?width=1370&height=663)
-- Halaman Search
-     ![image](https://media.discordapp.net/attachments/973185624070848542/1035459914795061259/unknown.png?width=1414&height=662)
-- Halaman Detail Album
-     ![image](https://media.discordapp.net/attachments/973185624070848542/1035460714594312242/unknown.png?width=1405&height=662)
-- Halaman List ALbum
-     ![image](https://media.discordapp.net/attachments/973185624070848542/1035461122100310037/unknown.png?width=1421&height=662)
-- Halaman Tambah Album
-    ![image](https://media.discordapp.net/attachments/973185624070848542/1035461285980143646/unknown.png?width=1424&height=662)
-- Halaman Upload Lagu
-    ![image](https://media.discordapp.net/attachments/973185624070848542/1035461403592634378/unknown.png?width=1430&height=662)
-    
-## Credits
-<table>
-    <tr>
-      <td><b>Nama</b></td>
-      <td><b>NIM</b></td>
-      <td><b>Bagian Pekerjaan</b></td>
-    <tr>
-      <td><b>Farrel Farandieka Fibriyanto</b></td>
-      <td><b>13520054</b></td>
-      <td><b>API (Search song, get song details, get song stats, upload song, delete song, update song), page song upload, page song details, Fixing other pages</b></td>
-    </tr>
-        <tr>
-      <td><b>Jeremy Rionaldo Pasaribu</b></td>
-      <td><b>13520082</b></td>
-      <td><b>Login (FE/BE), Register(FE/BE), Search Song(FE), Home(FE/BE), Fixing UI/CSS</b></td>
-    </tr>
-        <tr>
-      <td><b>Timothy Stanley Setiawan</b></td>
-      <td><b>13520028</b></td>
-      <td><b>Album (FE/BE), List Album (FE/BE), Fixing UI/CSS</b></td>
-    </tr>
-</table>
+- Halaman Penyanyi
 
-## Footnote
+- Halaman Lagu dari Penyanyi
+    
+## Pembagian Tugas
 
 
 
