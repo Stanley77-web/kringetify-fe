@@ -96,36 +96,44 @@ if (isset($_SESSION["logged_in"]) && $_SESSION["logged_in"] === true) {
         xhr.onreadystatechange = function() {
             if (xhr.status == 200 && xhr.readyState == 4) {
                 fillSongs(JSON.parse(xhr.responseText));
-            } else {
+            } else if (xhr.status != 200) {
+                // window.location.href = "http://localhost:3000/premium";
                 var player = document.getElementById("song-player");
-                player.innerHTML = "No songs found"
-                player.style.display = "block";
             }
         }
         xhr.send();
     }
     
     function changeSong(title, source){
-        let audio_source = ".." + source;
+        console.log("Changing song to: " + source);
+        let audio_source = "http://localhost:8081/" + source;
+        console.log(audio_source);
         document.getElementById("song-title").innerHTML = "Currently playing: " + title;
         document.getElementById("audio-player").src = audio_source ;
     }
 
     function fillSongs(response){
+        var res = response.result;
+
+        if (res.length == 0) {
+            var player = document.getElementById("song-player");
+            player.innerHTML = "No songs found";
+            player.style.display = "block";
+            return;
+        }
+
         document.getElementById("song-list").style.display = "block";
         document.getElementById("song-player").style.display = "block";
         var table = document.getElementById("song-list-table");
+        
 
-
-        for (var i = 0; i < response.length; i++) {
+        for (var i = 0; i < res.length; i++) {
             var row = table.insertRow(i + 1);
             var song_number = row.insertCell(0);
             var song_title = row.insertCell(1);
             song_number.innerHTML = i + 1;
-            song_title.innerHTML = response[i].title;
-            song_title.onclick = function() {
-                changeSong(this.innerHTML, response[i].source);
-            }
+            song_title.innerHTML = res[i].Judul;
+            song_title.setAttribute("onclick", "changeSong('" + res[i].Judul + "', '" + res[i].Audio_path + "')");
         }
     }
 </script>

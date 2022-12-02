@@ -6,3 +6,30 @@
 .row-artist:hover {
     background-color: #1b1b1b;
 }
+
+#button-subs {
+    background-color: #1DB954; 
+    cursor: pointer;
+    font-size: 15px;
+    width: 100px;
+    height: 30px;
+    border-radius: 5px;
+}
+
+#button-unsubs {
+    background-color: #d5d5d5; 
+    cursor: pointer;
+    font-size: 15px;
+    width: 100px;
+    height: 30px;
+    border-radius: 5px;
+}
+
+#other-status {
+    background-color: transparent; 
+    border: transparent;
+    color : #ffff;
+    font-size: 15px;
+    width: 100px;
+    height: 30px;
+}

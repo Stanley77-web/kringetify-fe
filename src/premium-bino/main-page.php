@@ -6,6 +6,7 @@ if (isset($_SESSION["logged_in"]) && $_SESSION["logged_in"] === true) {
 } else {
   $logged_in = false;
 }
+//at the very begining of your php script.
 
 ?>
 
@@ -48,25 +49,36 @@ if (isset($_SESSION["logged_in"]) && $_SESSION["logged_in"] === true) {
   var subscriptions = null;
 
   function handleOnload() {
+    polling();
+    
     var xhr = new XMLHttpRequest();
     var xhr2 = new XMLHttpRequest();
+    xhr2.open("GET", "http://localhost:3000/api/get-subscriptions?user_id=" + user_id, true);
     xhr.open("GET", "http://localhost:8081/api/get-singers", true);
+
+    xhr.setRequestHeader('Access-Control-Allow-Headers', '*')
+    xhr2.setRequestHeader('Access-Control-Allow-Headers', '*')
+    
+    xhr2.onreadystatechange = function(){
+      if (xhr2.status == 200 && xhr2.readyState == 4) {
+        subscriptions = JSON.parse(xhr2.responseText).subscription;
+        xhr.send();
+      }
+    }
+    
     xhr.onreadystatechange = function() {
         if (xhr.status == 200 && xhr.readyState == 4) {
           handle200Response(JSON.parse(xhr.responseText));
         }
     }
-    xhr2.open("GET", "http://localhost:3000/api/get-subscriptions?user_id=" + user_id, true);
-    xhr2.onreadystatechange = function(){
-      if (xhr2.status == 200 && xhr2.readyState == 4) {
-        subscriptions = JSON.parse(xhr2.responseText).subscription;
-      }
-    }
+    
     xhr2.send();
-    xhr.send();
+    
+    
   }
 
   function handle200Response(response) {
+    console.log("Master response: ", response);
     result = response.result;
     document.getElementById("loading-msg").style.display = "none";
     var table = document.getElementById("artist-list");
@@ -95,24 +107,28 @@ if (isset($_SESSION["logged_in"]) && $_SESSION["logged_in"] === true) {
       row.className="row-artist";
       switch (getSubscription(result[i].user_id)){
         case "ACCEPTED":
-          row.setAttribute("onclick", "window.location.href = '/premium/artist?id=" + result[i].user_id + "'");
-          status.innerHTML = "Subscribed";
+          row.setAttribute("onclick", "window.location.href = '/premium/artist?id=" + 
+                                result[i].user_id + 
+                                "&name=" + result[i].name + 
+                                "&username=" + result[i].username + "'");
+          status.innerHTML = "<button id='button-subs'>Subscribed</button>";
           break;
         case "PENDING":
           row.setAttribute("onclick", "subscriptionPending();");
-          status.innerHTML = "Pending";
+          status.innerHTML = "<button id='other-status'>Pending</button>";
           break;
         case "UNSUBSCRIBED":
           row.setAttribute("onclick", "confirmSubscription(" + result[i].user_id  + ");");
-          status.innerHTML = "Unsubscribed";
+          status.innerHTML = "<button id='button-unsubs'>Unsubscribed</button>";
+          status.className = "subscribe";
           break;
         case "REJECTED":
           row.setAttribute("onclick", "subscriptionRejected();");
-          status.innerHTML = "Rejected";
+          status.innerHTML = "<button id='other-status'>Rejected</button>";
           break;
         default:
           row.setAttribute("onclick", "confirmSubscription(" + result[i].user_id  + ");");
-          status.innerHTML = "Unsubscribed";
+          status.innerHTML = "<button id='button-unsubs'>Unsubscribed</button>";
       }
       index.innerHTML = i + 1;
       index.setAttribute("name", "title-index");
@@ -138,36 +154,40 @@ if (isset($_SESSION["logged_in"]) && $_SESSION["logged_in"] === true) {
       console.log("subscribing to " + artist_id);
       var xhr = new XMLHttpRequest();
       var form_data = new FormData();
-      form_data.append("creator_id", artist_id);
-      form_data.append("subscriber_id", user_id);
-      xhr.open("POST", "http://localhost:3000/api/req-local-subs", true);
+      form_data.append("creator-id", artist_id);
+      form_data.append("subscriber-id", user_id);
+      xhr.open("POST", "http://localhost:3000/api/req-subs", true);
       xhr.onreadystatechange = function() {
-        if (xhr.status == 200 && xhr.readyState == 4) {
-          var xhr2 = new XMLHttpRequest();
-          var form_data2 = new FormData();
-          form_data2.append("creator-id", artist_id);
-          form_data2.append("subscriber-id", user_id);
-          xhr2.open("POST", "http://localhost:3000/api/req-subs'" , true);
-          xhr2.onreadystatechange = function() {
-            if (xhr2.status == 200 && xhr2.readyState == 4) {
-              console.log("SOAP request received");
-            }
-          }
-          xhr2.send(form_data2);
-          handleOnLoad();
+        location.reload();
+        handleOnLoad();
         }
       }
       xhr.send(form_data);
     }
-  }
+  
 
   function getSubscription(creator_id) {
-    for (var i = 0; i < subscriptions.length; i++) {
-      if (subscriptions[i].creator_id == creator_id) {
-        return subscriptions[i].status;
+    console.log("Subscriptions: ", subscriptions);
+    if (subscriptions != undefined) {
+      for (var i = 0; i < subscriptions.length; i++) {
+        if (subscriptions[i].creator_id == creator_id) {
+          return subscriptions[i].status;
+        }
       }
     }
     return "UNSUBSCRIBED";
-  }
+  } 
 
+  function polling() {
+    var xhr = new XMLHttpRequest();
+    xhr.open('GET', 'http://localhost:3000/api/adj-db', true)
+    xhr.onreadystatechange = function (){
+        if (xhr.readyState == 4 && xhr.status == 200){
+            var response = JSON.parse(xhr.responseText);
+            }
+        }
+        xhr.send();
+    }
+
+    setInterval(polling, 5000);
 </script>
