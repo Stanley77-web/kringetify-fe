@@ -104,7 +104,10 @@ user@mchn:/WBD/wengdev-kringe/src$ php -S localhost:3000
     ![image](https://media.discordapp.net/attachments/973185624070848542/1035461285980143646/unknown.png?width=1424&height=662)
 - Halaman Upload Lagu
     ![image](https://media.discordapp.net/attachments/973185624070848542/1035461403592634378/unknown.png?width=1430&height=662)
-    
+- Halaman Artist Premium
+    ![image](https://media.discordapp.net/attachments/893484082275708980/1048139883903987743/image.png?width=1323&height=701) 
+- Halaman Detail Artist Premium    
+    ![image](https://media.discordapp.net/attachments/893484082275708980/1048141954967412787/image.png?width=1440&height=637)
 ## Credits
 <table>
     <tr>
@@ -114,17 +117,17 @@ user@mchn:/WBD/wengdev-kringe/src$ php -S localhost:3000
     <tr>
       <td><b>Farrel Farandieka Fibriyanto</b></td>
       <td><b>13520054</b></td>
-      <td><b>API (Search song, get song details, get song stats, upload song, delete song, update song), page song upload, page song details, Fixing other pages</b></td>
+      <td><b>API (Search song, get song details, get song stats, upload song, delete song, update song), page song upload, page song details, Fixing other pages, Basic Premium Artist Main page and Artist Page, updated DB, subscriptions API</b></td>
     </tr>
         <tr>
       <td><b>Jeremy Rionaldo Pasaribu</b></td>
       <td><b>13520082</b></td>
-      <td><b>Login (FE/BE), Register(FE/BE), Search Song(FE), Home(FE/BE), Fixing UI/CSS</b></td>
+      <td><b>Login (FE/BE), Register(FE/BE), Search Song(FE), Home(FE/BE), Fixing UI/CSS, Fixing and Connecting Artist Main Page and Artist Page</b></td>
     </tr>
         <tr>
       <td><b>Timothy Stanley Setiawan</b></td>
       <td><b>13520028</b></td>
-      <td><b>Album (FE/BE), List Album (FE/BE), Fixing UI/CSS</b></td>
+      <td><b>Album (FE/BE), List Album (FE/BE), Fixing UI/CSS, Fixing and Connecting Artist Main Page and Artist Page</b></td>
     </tr>
 </table>
 
