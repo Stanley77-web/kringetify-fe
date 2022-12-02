@@ -124,7 +124,7 @@ if (isset($_SESSION["logged_in"]) && $_SESSION["logged_in"] === true) {
           break;
         case "REJECTED":
           row.setAttribute("onclick", "subscriptionRejected();");
-          status.innerHTML = "<button id='other-status'>Rejected</button>";
+          status.innerHTML = "<button id='reject-status'>Rejected</button>";
           break;
         default:
           row.setAttribute("onclick", "confirmSubscription(" + result[i].user_id  + ");");

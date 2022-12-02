@@ -33,3 +33,8 @@
     width: 100px;
     height: 30px;
 }
+
+#reject-status {
+    background-color: transparent;
+    color: #ff2b2b; 
+}
